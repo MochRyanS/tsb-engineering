@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Bell, LogOut, Settings, ClipboardList, ShieldAlert, CheckCircle2, Plus } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { useWorkOrders } from "../../hooks/useWorkOrders";
+import { normalizeStatusKey } from "../../services/workOrderService";
 import { relativeTime } from "../../utils/format";
 import styles from "./DashboardLayout.module.css";
 
@@ -36,7 +37,11 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
     const title = TITLES.find(([p]) => pathname.startsWith(p))?.[1] ?? "Dashboard";
 
     const notifications: NotifItem[] = useMemo(() => {
-        return workOrders.slice(0, 8).map((wo) => {
+        /* REVISI 13: akun divisi hanya menerima notifikasi WO divisinya. */
+        const list = user?.division
+            ? workOrders.filter((w) => normalizeStatusKey(w.division) === normalizeStatusKey(user.division))
+            : workOrders;
+        return list.slice(0, 8).map((wo) => {
             if (wo.priority === "High" && wo.status !== "Completed" && wo.status !== "Cancelled") {
                 return { id: wo.id, icon: "urgent", message: `Perhatian: ${wo.woNumber} berprioritas TINGGI — ${wo.title}`, time: wo.createdAt };
             }
@@ -45,7 +50,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
             if (wo.status === "Completed") return { id: wo.id, icon: "completed", message: `${wo.woNumber} telah selesai`, time: wo.completedAt ?? wo.createdAt };
             return { id: wo.id, icon: "assigned", message: `${wo.woNumber} — status: ${wo.status}`, time: wo.createdAt };
         });
-    }, [workOrders]);
+    }, [workOrders, user]);
 
     const [readIds, setReadIds] = useState<string[]>(() => {
         try { return JSON.parse(localStorage.getItem(READ_KEY) ?? "[]") as string[]; } catch { return []; }

@@ -4,13 +4,14 @@ import { motion } from "framer-motion";
 import { ClipboardList, Sparkles, HardHat, CheckCircle2, AlertTriangle, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useWorkOrders } from "../../../hooks/useWorkOrders";
+import { useAuth } from "../../../hooks/useAuth";
 import WorkOrderTable from "../../../components/dashboard/WorkOrderTable/WorkOrderTable";
 import MonthlyChart, { type MonthlyPoint } from "../../../components/charts/MonthlyChart";
 import DivisionChart, { type DivisionPoint } from "../../../components/charts/DivisionChart";
 import StatusChart, { type StatusPoint } from "../../../components/charts/StatusChart";
 import PriorityChart, { type PriorityPoint } from "../../../components/charts/PriorityChart";
 import { DIVISIONS, PRIORITIES } from "../../../utils/constants";
-import { woStatusGroup, isHistoryStatus, statusMetaOf, priorityMetaOf } from "../../../services/workOrderService";
+import { woStatusGroup, isHistoryStatus, statusMetaOf, priorityMetaOf, normalizeStatusKey } from "../../../services/workOrderService";
 import styles from "./DashboardHome.module.css";
 
 interface StatDef { key: string; label: string; icon: LucideIcon; tone: "dark" | "info" | "warn" | "ok" | "danger"; }
@@ -25,6 +26,17 @@ const STATS: StatDef[] = [
 
 export default function DashboardHome() {
   const { workOrders, loading } = useWorkOrders();
+  const { user } = useAuth();
+
+  /* REVISI 13: akun divisi (contoh: "civil") hanya melihat work order
+     divisinya sendiri di seluruh dashboard ini; akun Admin melihat semua. */
+  const scoped = useMemo(
+    () =>
+      user?.division
+        ? workOrders.filter((w) => normalizeStatusKey(w.division) === normalizeStatusKey(user.division))
+        : workOrders,
+    [workOrders, user]
+  );
 
   /* REVISI 12: kartu dihitung per KELOMPOK status (lihat woStatusGroup di
      workOrderService) — tahan terhadap varian penulisan lama, dan kartu
@@ -32,24 +44,24 @@ export default function DashboardHome() {
      In Progress / Waiting Material / Quality Check), selaras dengan tahap
      "Diproses" di halaman Tracking. */
   const counts = useMemo(() => ({
-    total: workOrders.length,
-    new: workOrders.filter((w) => woStatusGroup(w.status) === "baru").length,
-    progress: workOrders.filter((w) => woStatusGroup(w.status) === "progress").length,
-    completed: workOrders.filter((w) => statusMetaOf(w.status).label === "Completed").length,
-    urgent: workOrders.filter((w) => priorityMetaOf(w.priority).label === "HIGH" && !isHistoryStatus(w.status)).length,
-  }), [workOrders]);
+    total: scoped.length,
+    new: scoped.filter((w) => woStatusGroup(w.status) === "baru").length,
+    progress: scoped.filter((w) => woStatusGroup(w.status) === "progress").length,
+    completed: scoped.filter((w) => statusMetaOf(w.status).label === "Completed").length,
+    urgent: scoped.filter((w) => priorityMetaOf(w.priority).label === "HIGH" && !isHistoryStatus(w.status)).length,
+  }), [scoped]);
 
   const trend = useMemo(() => {
     const now = new Date();
     const key = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     const thisM = key(now);
     const lastM = key(new Date(now.getFullYear(), now.getMonth() - 1, 1));
-    const t = workOrders.filter((w) => w.createdAt.slice(0, 7) === thisM).length;
-    const l = workOrders.filter((w) => w.createdAt.slice(0, 7) === lastM).length;
+    const t = scoped.filter((w) => w.createdAt.slice(0, 7) === thisM).length;
+    const l = scoped.filter((w) => w.createdAt.slice(0, 7) === lastM).length;
     if (l === 0) return t > 0 ? "+100%" : "—";
     const pct = ((t - l) / l) * 100;
     return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
-  }, [workOrders]);
+  }, [scoped]);
 
   const monthly: MonthlyPoint[] = useMemo(() => {
     const now = new Date();
@@ -59,37 +71,42 @@ export default function DashboardHome() {
       months.push({ month: d.toLocaleDateString("id-ID", { month: "short", year: "2-digit" }), total: 0, completed: 0 });
     }
     const idx = new Map(months.map((m, i) => [m.month, i]));
-    for (const wo of workOrders) {
+    for (const wo of scoped) {
       const m = new Date(wo.createdAt).toLocaleDateString("id-ID", { month: "short", year: "2-digit" });
       const i = idx.get(m);
       if (i !== undefined) { months[i].total++; if (statusMetaOf(wo.status).label === "Completed") months[i].completed++; }
     }
     return months;
-  }, [workOrders]);
+  }, [scoped]);
 
+  /* REVISI 13: akun divisi hanya melihat batang divisinya sendiri. */
   const byDivision: DivisionPoint[] = useMemo(
-    () => DIVISIONS.map((d) => ({ division: d, total: workOrders.filter((w) => w.division === d).length })),
-    [workOrders]
+    () =>
+      DIVISIONS.filter((d) => !user?.division || d === user.division).map((d) => ({
+        division: d,
+        total: scoped.filter((w) => w.division === d).length,
+      })),
+    [scoped, user]
   );
   /* REVISI 12: donut STATUS dikelompokkan per label ternormalisasi
      ("On Progress" → "In Progress", "Done"/"Selesai" → "Completed", dst.)
      supaya varian penulisan lama tetap terhitung. */
   const byStatus: StatusPoint[] = useMemo(() => {
     const map = new Map<string, number>();
-    for (const w of workOrders) {
+    for (const w of scoped) {
       const label = statusMetaOf(w.status).label;
       map.set(label, (map.get(label) ?? 0) + 1);
     }
     return Array.from(map.entries())
       .map(([name, value]) => ({ name, value }))
       .filter((p) => p.value > 0);
-  }, [workOrders]);
+  }, [scoped]);
   const byPriority: PriorityPoint[] = useMemo(
-    () => PRIORITIES.map((p) => ({ priority: p, total: workOrders.filter((w) => w.priority === p).length })),
-    [workOrders]
+    () => PRIORITIES.map((p) => ({ priority: p, total: scoped.filter((w) => w.priority === p).length })),
+    [scoped]
   );
 
-  const recent = useMemo(() => workOrders.slice(0, 5), [workOrders]);
+  const recent = useMemo(() => scoped.slice(0, 5), [scoped]);
 
   if (loading) {
     return (
@@ -100,9 +117,15 @@ export default function DashboardHome() {
     );
   }
 
-  return (
-    <div className={styles.page}>
-      <div className={styles.statsRow}>
+    return (
+      <div className={styles.page}>
+        {user?.division && (
+          <p className={styles.scopeNote}>
+            Anda masuk sebagai akun divisi <strong>{user.division.toUpperCase()}</strong> — seluruh angka dan grafik di
+            dashboard ini hanya menghitung work order divisi {user.division.toUpperCase()}.
+          </p>
+        )}
+        <div className={styles.statsRow}>
         {STATS.map((s, i) => (
           <motion.div key={s.key} className={[styles.statCard, styles[s.tone]].join(" ")}
             initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}>

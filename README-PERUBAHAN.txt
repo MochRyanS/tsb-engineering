@@ -1,60 +1,69 @@
 =====================================================================
-PAKET REVISI 12 — PERBAIKAN HITUNGAN DASHBOARD + TABEL DIPISAH
+PAKET REVISI 13 — DASHBOARD PER DIVISI + AKUN LOGIN TERPISAH
 =====================================================================
 
-ISI PERBAIKAN (3 hal)
----------------------
-1. KARTU "IN PROGRESS" DI DASHBOARD TIDAK AKURAT + TOTAL SALAH
-   - Penyebab 1: dashboard hanya melanggan SATU koleksi data,
-     sehingga 2 dari 8 work order tidak terhitung (total sempat
-     tampil 6 padahal ada 8). Kini dashboard memakai langganan
-     gabungan yang sama dengan halaman Work Orders.
-   - Penyebab 2: kartu IN PROGRESS hanya menghitung status persis
-     "In Progress", padahal WO yang sudah diambil teknisi (status
-     "Assigned" — punya PIC) juga sedang dikerjakan. Kini kartu
-     IN PROGRESS menghitung: Assigned, In Progress, Waiting
-     Material, dan Quality Check — konsisten dengan tahap
-     "Diproses" di halaman Tracking. Dengan data Anda sekarang,
-     kartu ini akan menunjukkan 1 (WO Wahyudi yang ditangani
-     Tatang Supriatna).
+FITUR BARU
+----------
+Setiap divisi sekarang punya DASHBOARD dan AKUN sendiri. Work
+order otomatis masuk ke dashboard divisinya masing-masing
+(tergantung kolom "Divisi" saat WO dibuat).
 
-2. TABEL WORK ORDERS DIPISAH PER KELOMPOK STATUS
-   Halaman WORK ORDERS kini menampilkan 4 tabel terpisah:
-     - BARU    — WO baru masuk, belum ditugaskan (status New)
-     - PENDING — menunggu verifikasi admin
-     - PROGRESS — sedang dikerjakan (Assigned / In Progress /
-                  Waiting Material / Quality Check)
-     - SELESAI / DIBATALKAN — riwayat
-   Baris jumlah di atas tabel: "… ditemukan · n baru · n pending ·
-   n progress · n selesai". Pencarian & filter tetap berlaku untuk
-   semua tabel.
+AKUN LOGIN BARU (username / password):
+--------------------------------------
+   Divisi        Username        Password
+   Civil         civil           civil123
+   Electrical    electrical      electrical123
+   Mekanik       mechanical     mechanical123
+   Plumbing      plumbing        plumbing123
 
-3. BONUS: tabel "WORK ORDER TERBARU" di halaman Dashboard selama
-   ini SELALU KOSONG (salah nama properti) — kini terisi.
+Akun Admin (Admin_engineering / admin.TSI1) TIDAK berubah dan
+tetap melihat SEMUA divisi.
 
-CARA MEMINDAHKAN WO ANTAR TABEL (alur yang ada, tidak berubah):
-   BARU   : tekan ASSIGN + pilih teknisi  -> pindah ke PROGRESS
-   PROGRESS: START WORK / QUALITY CHECK   -> tetap di PROGRESS
-   PROGRESS: COMPLETE                     -> pindah ke SELESAI
-   CATATAN: kelompok PENDING hanya terisi bila ada WO berstatus
-   Waiting Verification / Verified.
+MENGUBAH PASSWORD: buka file src\data\mockUsers.ts — ganti
+tulisan password pada baris akun yang diinginkan (contoh:
+password: "civil123" diganti "rahasia77"). Simpan, commit, push.
+
+APA YANG DILIHAT AKUN DIVISI
+----------------------------
+Setelah login dengan akun divisi (contoh: civil):
+1. Halaman DASHBOARD:
+   - Muncul pita kuning "Anda masuk sebagai akun divisi CIVIL".
+   - Semua kartu angka (Total, New Requests, In Progress,
+     Completed, High Priority) hanya menghitung WO divisi itu.
+   - Grafik tren, status, prioritas, dan tabel WORK ORDER
+     TERBARU juga hanya menampilkan WO divisi itu.
+2. Halaman WORK ORDERS:
+   - Judul menjadi "WORK ORDERS — CIVIL".
+   - Daftar otomatis terfilter divisi; dropdown divisi terkunci
+     (tidak bisa memilih divisi lain).
+   - Tabel BARU / PENDING / PROGRESS / SELESAI tetap berlaku,
+     isinya hanya WO divisi itu.
+3. Ikon lonceng notifikasi hanya memberi kabar WO divisinya.
+4. Menu "Users" dan "Settings" tidak tampil (khusus Admin).
+
+CATATAN DIVISI "LAS"
+--------------------
+Divisi yang terdaftar di sistem: Electrical, Mechanical, Civil,
+Plumbing. Pekerjaan LAS masuk ke divisi MECHANICAL — jadi WO
+las akan tampil di dashboard akun "mechanical". Kalau Anda
+ingin "Las" menjadi divisi kelima yang berdiri sendiri,
+kabari saja — nanti saya tambahkan.
 
 CARA PASANG — 6 FILE (semua REPLACE, tidak ada file baru)
----------------------
+---------------------------------------------------------
 Cara termudah:
-1. Ekstrak "update-revisi-12.zip".
-2. Buka foldernya, copy folder "src" ke dalam
-   C:\program\website-WO\  -> pilih REPLACE bila ditanya.
-   (Folder src di zip hanya berisi 6 file ini — file lain di
-   proyek Anda tidak tersentuh.)
+1. Ekstrak "update-revisi-13.zip".
+2. Copy folder "src" dari dalam zip ke C:\program\website-WO\
+   -> pilih REPLACE bila ditanya. (Folder src di zip hanya
+   berisi 6 file di bawah — file lain tidak tersentuh.)
 
-Daftar 6 file (kalau ingin copy satu per satu — REPLACE semua):
-   src\services\workOrderService.ts
-   src\hooks\useWorkOrders.tsx
+Daftar 6 file (kalau copy satu per satu — REPLACE semua):
+   src\data\mockUsers.ts
    src\pages\Dashboard\DashboardHome\DashboardHome.tsx
+   src\pages\Dashboard\DashboardHome\DashboardHome.module.css
    src\pages\Dashboard\WorkOrders\WorkOrders.tsx
-   src\components\charts\StatusChart.tsx
-   src\components\dashboard\WorkOrderTable\WorkOrderTable.tsx
+   src\layouts\DashboardLayout\Sidebar.tsx
+   src\layouts\DashboardLayout\Topbar.tsx
 
 LALU:
 3. Terminal VSCode:
@@ -65,17 +74,18 @@ LALU:
    Pastikan muncul "modified:" untuk 6 file di atas.
 4. Lanjut:
 
-     git commit -m "revisi 12: hitungan dashboard akurat + tabel per status"
+     git commit -m "revisi 13: dashboard per divisi dengan akun terpisah"
      git push
 
 5. vercel.com > Deployments > tunggu HIJAU "Ready".
-6. Buka dashboard > Ctrl+Shift+R (hard refresh).
+6. Buka website > LOGIN dengan akun divisi > Ctrl+Shift+R.
 
-HASIL YANG DILIHAT (dengan data Anda saat ini)
-----------------------------------------------
-- Dashboard: TOTAL WORK ORDERS = 8 (bukan 6), IN PROGRESS = 1.
-- Tabel "WORK ORDER TERBARU" di dashboard terisi 5 baris.
-- Halaman WORK ORDERS: BARU (3) · PENDING (0) · PROGRESS (1) ·
-  SELESAI (4).
-- Donut STATUS di dashboard menghitung semua varian penulisan
-  status lama (mis. "On Progress" dihitung sebagai In Progress).
+UJI CEPAT SETELAH DEPLOY
+------------------------
+1. Logout dari admin, login dengan  civil / civil123  ->
+   dashboard hanya menampilkan WO berdivisi Civil, muncul
+   pita kuning pengingat divisi.
+2. Login  mechanical / mechanical123  -> WO las/mekanik
+   tampil di sini.
+3. Login kembali sebagai Admin_engineering -> semua WO dari
+   semua divisi tampil seperti biasa.

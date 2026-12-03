@@ -31,4 +31,48 @@ export const mockUsers: AppUser[] = [
         email: "sri.wahyuni@tamansafari.co.id",
         lastLogin: "2026-01-13T16:40:00",
     },
+    /* REVISI 13: AKUN DASHBOARD PER DIVISI — tiap divisi login dengan akunnya
+       sendiri dan hanya melihat work order divisinya di dashboard & halaman
+       Work Orders. Akun Admin tetap melihat semua divisi. Password bisa
+       diganti bebas di file ini. */
+    {
+        id: "u4",
+        username: "civil",
+        password: "civil123",
+        name: "Supervisor Civil",
+        role: "Supervisor",
+        division: "Civil",
+        email: "civil@tamansafari.co.id",
+        lastLogin: "2026-01-13T16:40:00",
+    },
+    {
+        id: "u5",
+        username: "electrical",
+        password: "electrical123",
+        name: "Supervisor Electrical",
+        role: "Supervisor",
+        division: "Electrical",
+        email: "electrical@tamansafari.co.id",
+        lastLogin: "2026-01-13T16:40:00",
+    },
+    {
+        id: "u6",
+        username: "mechanical",
+        password: "mechanical123",
+        name: "Supervisor Mechanical",
+        role: "Supervisor",
+        division: "Mechanical",
+        email: "mechanical@tamansafari.co.id",
+        lastLogin: "2026-01-13T16:40:00",
+    },
+    {
+        id: "u7",
+        username: "plumbing",
+        password: "plumbing123",
+        name: "Supervisor Plumbing",
+        role: "Supervisor",
+        division: "Plumbing",
+        email: "plumbing@tamansafari.co.id",
+        lastLogin: "2026-01-13T16:40:00",
+    },
 ];

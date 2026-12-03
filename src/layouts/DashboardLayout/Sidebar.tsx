@@ -20,10 +20,15 @@ const NAV: NavItem[] = [
     { to: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
+/* REVISI 13: menu khusus manajemen akun & sistem — hanya untuk Admin.
+   Akun divisi tidak melihat menu ini. */
+const ADMIN_ONLY = ["/dashboard/users", "/dashboard/settings"];
+
 interface SidebarProps { open: boolean; onClose: () => void; collapsed: boolean; onToggleCollapse: () => void; }
 
 export function Sidebar({ open, onClose, collapsed, onToggleCollapse }: SidebarProps) {
     const { user, logout } = useAuth();
+    const nav = user?.role === "Admin" ? NAV : NAV.filter((i) => !ADMIN_ONLY.includes(i.to));
     return (
         <aside className={[styles.sidebar, open ? styles.sidebarOpen : "", collapsed ? styles.sidebarCollapsed : ""].join(" ")} aria-label="Navigasi dashboard">
             <div className={styles.brand}>
@@ -37,7 +42,7 @@ export function Sidebar({ open, onClose, collapsed, onToggleCollapse }: SidebarP
             </div>
 
             <nav className={styles.nav}>
-                {NAV.map((item) => (
+                {nav.map((item) => (
                     <NavLink
                         key={item.to} to={item.to} end={item.end} onClick={onClose} title={item.label}
                         className={({ isActive }) => [styles.navLink, isActive ? styles.navActive : ""].join(" ")}

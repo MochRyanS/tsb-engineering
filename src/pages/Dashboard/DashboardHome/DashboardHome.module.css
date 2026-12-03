@@ -84,6 +84,24 @@
     color: var(--color-text-muted);
 }
 
+/* REVISI 13: banner indikator akun divisi — hanya tampil bila login
+   memakai akun divisi (Admin tidak melihatnya). */
+.scopeNote {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-left: 3px solid #d99a28;
+    background: rgba(217, 154, 40, 0.09);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+.scopeNote strong {
+    color: #b57f1e;
+}
+
 .chartsGrid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);

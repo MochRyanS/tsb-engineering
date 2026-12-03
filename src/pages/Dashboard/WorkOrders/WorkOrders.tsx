@@ -8,6 +8,7 @@ import {
   type TrackedWorkOrder,
 } from '../../../services/workOrderService';
 import WorkOrderTable from '../../../components/dashboard/WorkOrderTable/WorkOrderTable';
+import { useAuth } from '../../../hooks/useAuth';
 import styles from './WorkOrders.module.css';
 
 const STATUS_FILTERS = [
@@ -25,6 +26,7 @@ const STATUS_FILTERS = [
 const PRIORITY_FILTERS = ['HIGH', 'MID', 'LOW'];
 
 export default function WorkOrders() {
+  const { user } = useAuth();
   const [workOrders, setWorkOrders] = useState<TrackedWorkOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -54,17 +56,27 @@ export default function WorkOrders() {
     return () => unsub();
   }, []);
 
+  /* REVISI 13: akun divisi (contoh: "civil") otomatis hanya melihat WO
+     divisinya sendiri; akun Admin melihat semua. */
+  const scoped = useMemo(
+    () =>
+      user?.division
+        ? workOrders.filter((w) => normalizeStatusKey(w.division) === normalizeStatusKey(user.division))
+        : workOrders,
+    [workOrders, user]
+  );
+
   const divisionOptions = useMemo(() => {
     const set = new Set<string>();
-    workOrders.forEach((w) => {
+    scoped.forEach((w) => {
       if (w.division) set.add(String(w.division));
     });
     return Array.from(set).sort();
-  }, [workOrders]);
+  }, [scoped]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return workOrders.filter((w) => {
+    return scoped.filter((w) => {
       if (divisionFilter && String(w.division ?? '') !== divisionFilter) return false;
       if (statusFilter && normalizeStatusKey(w.status) !== normalizeStatusKey(statusFilter)) return false;
       if (priorityFilter && normalizeStatusKey(w.priority) !== normalizeStatusKey(priorityFilter)) {
@@ -89,7 +101,7 @@ export default function WorkOrders() {
         .join(' | ');
       return hay.includes(q);
     });
-  }, [workOrders, search, divisionFilter, statusFilter, priorityFilter]);
+  }, [scoped, search, divisionFilter, statusFilter, priorityFilter]);
 
   /* REVISI 12: tabel dipisah menjadi 4 kelompok status:
      BARU (New/Submitted — baru masuk, belum ditugaskan) ·
@@ -119,11 +131,22 @@ export default function WorkOrders() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <p className={styles.breadcrumb}>ENGINEERING / WORK ORDERS</p>
-          <h1 className={styles.title}>WORK ORDERS</h1>
+          <p className={styles.breadcrumb}>
+            ENGINEERING / WORK ORDERS{user?.division ? ` / ${user.division.toUpperCase()}` : ''}
+          </p>
+          <h1 className={styles.title}>WORK ORDERS{user?.division ? ` — ${user.division.toUpperCase()}` : ''}</h1>
           <p className={styles.desc}>
-            Daftar seluruh work order masuk — diperbarui secara{' '}
-            <b>real-time</b>. Klik nomor tracking pada baris tabel untuk menyalin.
+            {user?.division ? (
+              <>
+                Menampilkan <b>hanya work order divisi {user.division}</b> — diperbarui secara{' '}
+                <b>real-time</b>. Klik nomor tracking pada baris tabel untuk menyalin.
+              </>
+            ) : (
+              <>
+                Daftar seluruh work order masuk — diperbarui secara{' '}
+                <b>real-time</b>. Klik nomor tracking pada baris tabel untuk menyalin.
+              </>
+            )}
           </p>
         </div>
         <Link to="/work-order" className={styles.btnNew}>
@@ -142,18 +165,29 @@ export default function WorkOrders() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <select
-          className={styles.select}
-          value={divisionFilter}
-          onChange={(e) => setDivisionFilter(e.target.value)}
-        >
-          <option value="">Semua Divisi</option>
-          {divisionOptions.map((d) => (
-            <option key={d} value={d}>
-              {d}
-            </option>
-          ))}
-        </select>
+        {user?.division ? (
+          <select
+            className={styles.select}
+            value={user.division}
+            disabled
+            title="Akun divisi hanya melihat work order divisinya sendiri"
+          >
+            <option value={user.division}>Divisi: {user.division}</option>
+          </select>
+        ) : (
+          <select
+            className={styles.select}
+            value={divisionFilter}
+            onChange={(e) => setDivisionFilter(e.target.value)}
+          >
+            <option value="">Semua Divisi</option>
+            {divisionOptions.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+        )}
         <select
           className={styles.select}
           value={statusFilter}
