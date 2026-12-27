@@ -8,7 +8,7 @@ export const IMAGES = {
 
     hero: "/images/hero/hero.jpg",
 
-    intro: "/images/engineering/intro.jpg",
+    intro: "/images/engineering/logoengineering.png",
     cta: "/images/engineering/cta.jpg",
     login: "/images/engineering/login.jpg",
 
