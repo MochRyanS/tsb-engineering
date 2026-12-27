@@ -1,69 +1,63 @@
 =====================================================================
-PAKET REVISI 13 — DASHBOARD PER DIVISI + AKUN LOGIN TERPISAH
+PAKET REVISI 14 — STATUS TIMELINE BENTUK BARU (4 BARIS + FORM)
 =====================================================================
 
-FITUR BARU
+PERUBAHAN UTAMA
+---------------
+Tampilan STATUS TIMELINE di halaman detail work order (dashboard)
+disederhanakan. Stepper 6-langkah lama (Submitted - Verified -
+Assigned - Technician Started - Quality Check - Completed) yang
+panjang DIGANTI menjadi 4 baris:
+
+   1. TERIMA WORK ORDER   -> tanggal diterima + nama pelapor
+                             (otomatis dari data WO)
+   2. PENGERJAAN OLEH     -> siapa yang mengerjakan + tanggal
+                             pengerjaan (diinput)
+   3. STATUS              -> pilihan: PROSES / CLOSED / PENDING
+   4. DESKRIPSI           -> keterangan hasil pekerjaan
+
+Di bawah 4 baris itu ada form "PERBARUI PENGERJAAN & STATUS":
+   - Pengerjaan oleh (siapa)   : ketik nama teknisi/PIC
+   - Tanggal pengerjaan        : input tanggal (date)
+   - Pilihan status            : tombol PROSES / CLOSED / PENDING
+   - Deskripsi                 : kotak teks keterangan
+   - Tombol SIMPAN STATUS
+
+Panel "AKSI WORKFLOW" di kanan kini hanya berisi ASSIGN dan
+CANCEL - mengubah status sekarang cukup lewat form timeline.
+
+PETA STATUS (data lama tetap aman)
+----------------------------------
+Pilihan di form dipetakan ke status sistem yang sudah ada,
+supaya kartu dashboard, tabel BARU/PENDING/PROGRESS/SELESAI,
+dan halaman Tracking tetap bekerja:
+   PROSES  -> In Progress
+   CLOSED  -> Completed  (tanggal selesai diisi otomatis)
+   PENDING -> Waiting Material
+
+CARA PAKAI
 ----------
-Setiap divisi sekarang punya DASHBOARD dan AKUN sendiri. Work
-order otomatis masuk ke dashboard divisinya masing-masing
-(tergantung kolom "Divisi" saat WO dibuat).
+1. Login dashboard -> buka WORK ORDERS -> klik satu WO.
+2. Di kartu STATUS TIMELINE: isi nama pengerja, tanggal,
+   pilih PROSES/CLOSED/PENDING, tulis deskripsi -> SIMPAN STATUS.
+3. Baris 2, 3, 4 di timeline otomatis terisi nilai terbaru;
+   ACTIVITY TIMELINE juga mencatat "Pengerjaan oleh <nama>".
 
-AKUN LOGIN BARU (username / password):
---------------------------------------
-   Divisi        Username        Password
-   Civil         civil           civil123
-   Electrical    electrical      electrical123
-   Mekanik       mechanical     mechanical123
-   Plumbing      plumbing        plumbing123
-
-Akun Admin (Admin_engineering / admin.TSI1) TIDAK berubah dan
-tetap melihat SEMUA divisi.
-
-MENGUBAH PASSWORD: buka file src\data\mockUsers.ts — ganti
-tulisan password pada baris akun yang diinginkan (contoh:
-password: "civil123" diganti "rahasia77"). Simpan, commit, push.
-
-APA YANG DILIHAT AKUN DIVISI
-----------------------------
-Setelah login dengan akun divisi (contoh: civil):
-1. Halaman DASHBOARD:
-   - Muncul pita kuning "Anda masuk sebagai akun divisi CIVIL".
-   - Semua kartu angka (Total, New Requests, In Progress,
-     Completed, High Priority) hanya menghitung WO divisi itu.
-   - Grafik tren, status, prioritas, dan tabel WORK ORDER
-     TERBARU juga hanya menampilkan WO divisi itu.
-2. Halaman WORK ORDERS:
-   - Judul menjadi "WORK ORDERS — CIVIL".
-   - Daftar otomatis terfilter divisi; dropdown divisi terkunci
-     (tidak bisa memilih divisi lain).
-   - Tabel BARU / PENDING / PROGRESS / SELESAI tetap berlaku,
-     isinya hanya WO divisi itu.
-3. Ikon lonceng notifikasi hanya memberi kabar WO divisinya.
-4. Menu "Users" dan "Settings" tidak tampil (khusus Admin).
-
-CATATAN DIVISI "LAS"
---------------------
-Divisi yang terdaftar di sistem: Electrical, Mechanical, Civil,
-Plumbing. Pekerjaan LAS masuk ke divisi MECHANICAL — jadi WO
-las akan tampil di dashboard akun "mechanical". Kalau Anda
-ingin "Las" menjadi divisi kelima yang berdiri sendiri,
-kabari saja — nanti saya tambahkan.
-
-CARA PASANG — 6 FILE (semua REPLACE, tidak ada file baru)
+CARA PASANG — 7 FILE (semua REPLACE, tidak ada file baru)
 ---------------------------------------------------------
 Cara termudah:
-1. Ekstrak "update-revisi-13.zip".
+1. Ekstrak "update-revisi-14.zip".
 2. Copy folder "src" dari dalam zip ke C:\program\website-WO\
-   -> pilih REPLACE bila ditanya. (Folder src di zip hanya
-   berisi 6 file di bawah — file lain tidak tersentuh.)
+   -> pilih REPLACE bila ditanya.
 
-Daftar 6 file (kalau copy satu per satu — REPLACE semua):
-   src\data\mockUsers.ts
-   src\pages\Dashboard\DashboardHome\DashboardHome.tsx
-   src\pages\Dashboard\DashboardHome\DashboardHome.module.css
-   src\pages\Dashboard\WorkOrders\WorkOrders.tsx
-   src\layouts\DashboardLayout\Sidebar.tsx
-   src\layouts\DashboardLayout\Topbar.tsx
+Daftar 7 file (kalau copy satu per satu — REPLACE semua):
+   src\components\Timeline\StatusTimeline.tsx
+   src\components\Timeline\StatusTimeline.module.css
+   src\utils\wo.ts
+   src\services\workOrderService.ts
+   src\hooks\useWorkOrders.tsx
+   src\pages\Dashboard\WorkOrderDetail\WorkOrderDetail.tsx
+   (plus 1 file README ini)
 
 LALU:
 3. Terminal VSCode:
@@ -74,18 +68,18 @@ LALU:
    Pastikan muncul "modified:" untuk 6 file di atas.
 4. Lanjut:
 
-     git commit -m "revisi 13: dashboard per divisi dengan akun terpisah"
+     git commit -m "revisi 14: status timeline sederhana - pengerjaan, tanggal, status, deskripsi"
      git push
 
 5. vercel.com > Deployments > tunggu HIJAU "Ready".
-6. Buka website > LOGIN dengan akun divisi > Ctrl+Shift+R.
+6. Buka website > buka detail satu work order > Ctrl+Shift+R.
 
 UJI CEPAT SETELAH DEPLOY
 ------------------------
-1. Logout dari admin, login dengan  civil / civil123  ->
-   dashboard hanya menampilkan WO berdivisi Civil, muncul
-   pita kuning pengingat divisi.
-2. Login  mechanical / mechanical123  -> WO las/mekanik
-   tampil di sini.
-3. Login kembali sebagai Admin_engineering -> semua WO dari
-   semua divisi tampil seperti biasa.
+1. Buka satu WO -> kartu STATUS TIMELINE kini 4 baris, tidak
+   lagi 6 langkah.
+2. Isi form: nama teknisi, tanggal, pilih PROSES, deskripsi ->
+   SIMPAN -> baris "Pengerjaan oleh" berubah jadi nama itu,
+   baris Status jadi "Proses".
+3. Pilih CLOSED -> status jadi Completed dan WO masuk grup
+   SELESAI/RIWAYAT di halaman Work Orders.

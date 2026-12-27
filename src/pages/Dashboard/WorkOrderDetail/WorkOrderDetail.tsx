@@ -23,7 +23,7 @@ interface LightboxState { photos: string[]; index: number; caption: string; }
 
 export default function WorkOrderDetail() {
   const { id } = useParams<{ id: string }>();
-  const { workOrders, updateStatus, assign, updatePhoto, loading } = useWorkOrders();
+  const { workOrders, updateStatus, assign, updateExecution, updatePhoto, loading } = useWorkOrders();
   const { technicians } = useTechnicians();
   const { push } = useToast();
   const [busy, setBusy] = useState(false);
@@ -52,11 +52,9 @@ export default function WorkOrderDetail() {
     );
   }
 
+  /* REVISI 14: alur tombol lama (START/RESUME/QUALITY/COMPLETE) digantikan
+     form STATUS TIMELINE; yang tersisa di panel AKSI: ASSIGN & CANCEL. */
   const canAssign = ["New", "Verified"].includes(wo.status);
-  const canStart = wo.status === "Assigned";
-  const canResume = wo.status === "Waiting Material";
-  const canQuality = ["In Progress", "Waiting Material"].includes(wo.status);
-  const canComplete = wo.status === "Quality Check";
   const canCancel = !["Completed", "Cancelled"].includes(wo.status);
   const beforePhoto = wo.photo;
   const afterPhoto = wo.photoAfter;
@@ -158,7 +156,13 @@ export default function WorkOrderDetail() {
 
           <section className={styles.card}>
             <h3 className={styles.cardTitle}>STATUS TIMELINE</h3>
-            <StatusTimeline wo={wo} />
+            {/* REVISI 14: timeline 4 baris + form pengerjaan (siapa, tanggal,
+                pilihan Proses/Closed/Pending, deskripsi) menggantikan
+                stepper 6-langkah lama. */}
+            <StatusTimeline
+              wo={wo}
+              onUpdate={(input) => act(() => updateExecution(wo.id, input), "Pengerjaan & status tersimpan.")}
+            />
           </section>
 
           <section className={styles.card}>
@@ -214,13 +218,11 @@ export default function WorkOrderDetail() {
             <h3 className={styles.cardTitle}>AKSI WORKFLOW</h3>
             <div className={styles.actions}>
               {canAssign && <Button variant="dark" loading={busy} onClick={() => setAssignOpen(true)}>ASSIGN</Button>}
-              {canStart && <Button variant="primary" loading={busy} onClick={() => act(() => updateStatus(wo.id, "In Progress"), "Pekerjaan dimulai.")}>START WORK</Button>}
-              {canResume && <Button variant="primary" loading={busy} onClick={() => act(() => updateStatus(wo.id, "In Progress"), "Pekerjaan dilanjutkan kembali.")}>RESUME WORK</Button>}
-              {canResume && <Button variant="outline" loading={busy} onClick={() => act(() => updateStatus(wo.id, "Waiting Material", "Material sedang diurus"), "Status: menunggu material.")}>WAITING MATERIAL</Button>}
-              {canQuality && <Button variant="outline" loading={busy} onClick={() => act(() => updateStatus(wo.id, "Quality Check"), "Pekerjaan masuk quality check.")}>QUALITY CHECK</Button>}
-              {canComplete && <Button variant="primary" loading={busy} onClick={() => act(() => updateStatus(wo.id, "Completed"), "Work order selesai.")}>COMPLETE</Button>}
               {canCancel && <Button variant="danger" loading={busy} onClick={() => setCancelOpen(true)}>CANCEL</Button>}
               {["Completed", "Cancelled"].includes(wo.status) && <p className={styles.terminalNote}>Work order ini telah berakhir dan tidak dapat diubah.</p>}
+              {!["Completed", "Cancelled"].includes(wo.status) && (
+                <p className={styles.terminalNote}>Ubah pengerjaan & status lewat form di STATUS TIMELINE.</p>
+              )}
             </div>
           </section>
         </aside>

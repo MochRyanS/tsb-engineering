@@ -870,8 +870,61 @@ export async function updatePhoto(
   });
 }
 
-/** Menugaskan PIC/teknisi; bila status masih New otomatis jadi Assigned. */
-export async function assignTechnician(
+/* ---------- REVISI 14: form STATUS TIMELINE sederhana ---------- */
+
+/** Pilihan status yang diperlihatkan pengguna di form timeline. */
+export type ExecutionInput = {
+  pic: string;
+  tanggal: string;
+  choice: 'proses' | 'closed' | 'pending';
+  deskripsi: string;
+};
+
+/** Pilihan user → status engine lama:
+ *  Proses → In Progress · Closed → Completed · Pending → Waiting Material.
+ *  Pemetaan ini menjaga kartu dashboard, tabel BARU/PENDING/PROGRESS/
+ *  SELESAI, dan halaman Tracking tetap bekerja tanpa perubahan. */
+function choiceToStatus(choice: ExecutionInput['choice']): string {
+  if (choice === 'closed') return 'Completed';
+  if (choice === 'pending') return 'Waiting Material';
+  return 'In Progress';
+}
+
+/** Simpan "pengerjaan oleh siapa + tanggal + pilihan status + deskripsi"
+ *  dari form STATUS TIMELINE di halaman detail. */
+export async function updateExecution(
+  id: string,
+  input: ExecutionInput,
+  byName?: string
+): Promise<TrackedWorkOrder | null> {
+  const status = choiceToStatus(input.choice);
+  const at = new Date().toISOString();
+  /* tanggal dari input "YYYY-MM-DD" — simpan sebagai ISO pukul 08:00
+     setempat supaya terbaca sama di formatDate tanpa geser hari. */
+  const startedIso = input.tanggal
+    ? new Date(`${input.tanggal}T08:00:00`).toISOString()
+    : at;
+
+  const patch: Record<string, unknown> = {
+    status,
+    pic: input.pic,
+    startedAt: startedIso,
+    timeline: arrayUnion({ status, at }),
+    activity: arrayUnion({
+      id: `act-${Date.now()}`,
+      action: `Pengerjaan oleh ${input.pic}`,
+      note: input.deskripsi,
+      date: at,
+      by: byName ?? 'System',
+    }),
+  };
+  if (input.deskripsi.trim()) patch.notes = arrayUnion(input.deskripsi.trim());
+  if (status === 'Completed') patch.completedAt = at;
+
+  return updateWorkOrder(id, patch);
+}
+
+/** Menugaskan PIC/teknisi; bila status masih New otomatis jadi Assigned. */export async function assignTechnician(
   id: string,
   name: string,
   byName?: string
@@ -983,6 +1036,7 @@ export const workOrderService = {
   patch: updateWorkOrder,
   updateStatus: updateWorkOrderStatus,
   setStatus: updateWorkOrderStatus,
+  updateExecution,
   remove: deleteWorkOrder,
   delete: deleteWorkOrder,
   assign: assignTechnician,

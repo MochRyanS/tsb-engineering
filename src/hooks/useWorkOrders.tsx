@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { CreateWorkOrderInput, WorkOrder, WorkOrderStatus } from "../types";
-import { subscribeWorkOrders, workOrderService } from "../services/workOrderService";
+import { subscribeWorkOrders, workOrderService, type ExecutionInput } from "../services/workOrderService";
 import { useAuth } from "./useAuth";
 
 interface WorkOrdersContextValue {
@@ -11,6 +11,7 @@ interface WorkOrdersContextValue {
     updateStatus: (id: string, status: WorkOrderStatus, note?: string) => Promise<void>;
     assign: (id: string, pic: string) => Promise<void>;
     updatePhoto: (id: string, field: "photo" | "photoAfter", dataUrl: string) => Promise<void>;
+    updateExecution: (id: string, input: ExecutionInput) => Promise<void>;
 }
 const Ctx = createContext<WorkOrdersContextValue | null>(null);
 
@@ -68,9 +69,16 @@ export function WorkOrderProvider({ children }: { children: ReactNode }) {
         if (wo) replace(wo);
     }, [replace]);
 
+    /* REVISI 14: simpan form STATUS TIMELINE (pengerjaan oleh siapa,
+       tanggal, pilihan Proses/Closed/Pending, deskripsi). */
+    const updateExecution = useCallback(async (id: string, input: ExecutionInput) => {
+        const wo = await workOrderService.updateExecution(id, input, user?.name ?? "System");
+        if (wo) replace(wo);
+    }, [user, replace]);
+
     const value = useMemo(
-        () => ({ workOrders, loading, create, updateStatus, assign, updatePhoto }),
-        [workOrders, loading, create, updateStatus, assign, updatePhoto]
+        () => ({ workOrders, loading, create, updateStatus, assign, updatePhoto, updateExecution }),
+        [workOrders, loading, create, updateStatus, assign, updatePhoto, updateExecution]
     );
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
