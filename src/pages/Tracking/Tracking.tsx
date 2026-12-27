@@ -206,7 +206,7 @@ export default function Tracking() {
         transition={{ duration: 0.45 }}
       >
         <header className={styles.header}>
-          <p className={styles.eyebrow}>ENGINEERING DEPARTMENT</p>
+          <p className={styles.eyebrow}>DEPARTEMEN ENGINEERING</p>
           <h1 className={styles.title}>LACAK WORK ORDER</h1>
           <p className={styles.desc}>
             Masukkan <b>No. Tracking</b> yang Anda terima setelah mengirim form work order untuk
@@ -275,7 +275,7 @@ export default function Tracking() {
               </div>
               <div className={styles.resultTopRight}>
                 <span className={styles.liveBadge}>
-                  <i className={styles.liveDot} /> REALTIME
+                  <i className={styles.liveDot} /> LANGSUNG
                 </span>
                 <button type="button" className={styles.copyBtn} onClick={() => copyText(String(wo.trackingNumber ?? wo.id))}>
                   {copied ? (
@@ -315,12 +315,12 @@ export default function Tracking() {
             {/* info grid */}
             <div className={styles.infoGrid}>
               <Info label="TANGGAL DILAPORKAN" value={formatDate(wo.reportedAt ?? wo.reportDate)} />
-              <Info label="DEPARTEMENT" value={String(wo.department || '—')} />
+              <Info label="DEPARTEMEN" value={String(wo.department || '—')} />
               <Info label="LOKASI/TEMPAT" value={String(wo.location || '—')} />
               <Info label="JENIS TEMUAN" value={String(wo.category || '—')} />
               <Info label="DIVISI PENANGANAN" value={String(wo.division || '—')} />
               <Info label="JENIS PEKERJAAN" value={String(wo.workType || '—')} />
-              <Info label="PRIORITY" value={pm.label} highlight={pm.tone} />
+              <Info label="PRIORITAS" value={pm.label} highlight={pm.tone} />
               <Info label="PELAPOR" value={String(wo.reporterName || '—')} />
               <Info label="NO. WHATSAPP" value={String(wo.reporterPhone || '—')} />
               <Info label="TEMUAN/ALAT YANG RUSAK" value={findingText} wide />

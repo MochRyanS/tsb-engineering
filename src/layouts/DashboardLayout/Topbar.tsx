@@ -8,17 +8,18 @@ import { normalizeStatusKey } from "../../services/workOrderService";
 import { relativeTime } from "../../utils/format";
 import styles from "./DashboardLayout.module.css";
 
+/* REVISI 15: judul halaman pada topbar Bahasa Indonesia. */
 const TITLES: Array<[string, string]> = [
     ["/dashboard/work-orders/", "Detail Work Order"],
-    ["/dashboard/work-orders", "Work Orders"],
-    ["/dashboard/my-tasks", "My Tasks"],
-    ["/dashboard/technicians", "Technicians"],
-    ["/dashboard/divisions", "Divisions"],
-    ["/dashboard/locations", "Locations"],
-    ["/dashboard/reports", "Reports"],
-    ["/dashboard/users", "Users"],
-    ["/dashboard/settings", "Settings"],
-    ["/dashboard", "Dashboard"],
+    ["/dashboard/work-orders", "Work Order"],
+    ["/dashboard/my-tasks", "Tugas Saya"],
+    ["/dashboard/technicians", "Teknisi"],
+    ["/dashboard/divisions", "Divisi"],
+    ["/dashboard/locations", "Lokasi"],
+    ["/dashboard/reports", "Laporan"],
+    ["/dashboard/users", "Pengguna"],
+    ["/dashboard/settings", "Pengaturan"],
+    ["/dashboard", "Dasbor"],
 ];
 const READ_KEY = "tsb_notif_read";
 
@@ -34,7 +35,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
     const notifRef = useRef<HTMLDivElement>(null);
     const userRef = useRef<HTMLDivElement>(null);
 
-    const title = TITLES.find(([p]) => pathname.startsWith(p))?.[1] ?? "Dashboard";
+    const title = TITLES.find(([p]) => pathname.startsWith(p))?.[1] ?? "Dasbor";
 
     const notifications: NotifItem[] = useMemo(() => {
         /* REVISI 13: akun divisi hanya menerima notifikasi WO divisinya. */
@@ -88,8 +89,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
                     <button className={styles.iconBtn} onClick={() => setNotifOpen((v) => !v)} aria-label="Notifikasi" aria-expanded={notifOpen}>
                         <Bell size={18} />
                         {unread > 0 && <span className={styles.badgeCount}>{unread}</span>}
-                    </button>
-                    <AnimatePresence>
+                    </button>                    <AnimatePresence>
                         {notifOpen && (
                             <motion.div className={styles.dropdown}
                                 initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98 }}

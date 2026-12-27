@@ -1,63 +1,96 @@
 =====================================================================
-PAKET REVISI 14 — STATUS TIMELINE BENTUK BARU (4 BARIS + FORM)
+PAKET REVISI 15 — SELURUH TAMPILAN WEBSITE BAHASA INDONESIA
 =====================================================================
 
 PERUBAHAN UTAMA
 ---------------
-Tampilan STATUS TIMELINE di halaman detail work order (dashboard)
-disederhanakan. Stepper 6-langkah lama (Submitted - Verified -
-Assigned - Technician Started - Quality Check - Completed) yang
-panjang DIGANTI menjadi 4 baris:
+Semua teks tampilan website yang masih bahasa Inggris kini
+BAHASA INDONESIA. Nilai DATA TIDAK diubah sama sekali (status
+tetap tersimpan "New"/"In Progress"/"Completed", prioritas tetap
+"High"/"Mid"/"Low") — yang berubah hanya label yang tampil.
 
-   1. TERIMA WORK ORDER   -> tanggal diterima + nama pelapor
-                             (otomatis dari data WO)
-   2. PENGERJAAN OLEH     -> siapa yang mengerjakan + tanggal
-                             pengerjaan (diinput)
-   3. STATUS              -> pilihan: PROSES / CLOSED / PENDING
-   4. DESKRIPSI           -> keterangan hasil pekerjaan
+Peta label utama:
+   New            -> Baru
+   Submitted       -> Dikirim
+   Verified        -> Terverifikasi
+   Waiting Verif.  -> Menunggu Verifikasi
+   Assigned        -> Ditugaskan
+   In Progress     -> Dikerjakan
+   Waiting Material-> Menunggu Material
+   Quality Check    -> Pemeriksaan Mutu
+   Completed/Done  -> Selesai
+   Cancelled       -> Dibatalkan
+   HIGH/MID/LOW    -> TINGGI/SEDANG/RENDAH
 
-Di bawah 4 baris itu ada form "PERBARUI PENGERJAAN & STATUS":
-   - Pengerjaan oleh (siapa)   : ketik nama teknisi/PIC
-   - Tanggal pengerjaan        : input tanggal (date)
-   - Pilihan status            : tombol PROSES / CLOSED / PENDING
-   - Deskripsi                 : kotak teks keterangan
-   - Tombol SIMPAN STATUS
+Per halaman:
+- BERANDA: judul hero "Menjaga Setiap Pengalaman Tetap Aman,
+  Nyaman & Berjalan", tombol BUAT WORK ORDER / DIVISI KAMI,
+  chip PEMANTAUAN SISTEM 24/7, KEANDALAN UTILITAS 99,2%,
+  tombol mengambang BUAT WORK ORDER, CTA "Butuh Bantuan
+  Engineering?", status divisi Tersedia/Sibuk/Respons Darurat.
+- NAVBAR & FOOTER: BERANDA, DIVISI, PELACAKAN, DASBOR,
+  TAUTAN CEPAT, "Kantor Engineering", "Siaga 24/7".
+- LOGIN: Ingat saya, Lupa kata sandi?, tombol MASUK.
+- DASBOR: menu (Work Order, Tugas Saya, Teknisi, Divisi, Lokasi,
+  Laporan, Pengguna, Pengaturan), kartu (Permintaan Baru, Sedang
+  Dikerjakan, Selesai, Prioritas Tinggi), chart prioritas
+  TINGGI/SEDANG/RENDAH, legend status donut Indonesia.
+- WORK ORDERS: filter status/prioritas berlabel Indonesia, tabel
+  DEPARTEMEN & PRIORITAS.
+- DETAIL WO: badge status Indonesia (tetap kompatibel dengan
+  form timeline Revisi 14: Proses/Closed/Pending).
+- TRACKING: label DEPARTEMEN/PRIORITAS, badge LANGSUNG.
+- FORM WORK ORDER: LAINNYA, TINGKAT PRIORITAS, opsi
+  TINGGI/SEDANG/RENDAH, validasi "Pilih tingkat prioritas."
+- TECHNICIANS: Tugas Aktif / Selesai / Tersedia / Sedang Tugas.
+- REPORTS: Dari Tanggal, Sampai Tanggal, Divisi, Prioritas,
+  Lokasi; ringkasan Selesai.
+- SETTINGS/USERS: Preferensi Notifikasi, Akun Aktif.
+- Judul tab browser: "Departemen Engineering — Taman Safari
+  Bogor".
 
-Panel "AKSI WORKFLOW" di kanan kini hanya berisi ASSIGN dan
-CANCEL - mengubah status sekarang cukup lewat form timeline.
+CATATAN PENTING
+---------------
+1. Nilai data & logika TIDAK berubah - status di Firestore tetap
+   "Completed" dsb.; hanya label tampilan diterjemahkan lewat
+   pemetaan STATUS_META/PRIORITY_META. Data lama aman.
+2. Komponen dashboard versi lama (src\components\dashboard\
+   DashboardHome, WorkOrders, WorkOrderDetail) TIDAK dipakai
+   router manapun dan tidak masuk build - tidak perlu diubah.
 
-PETA STATUS (data lama tetap aman)
-----------------------------------
-Pilihan di form dipetakan ke status sistem yang sudah ada,
-supaya kartu dashboard, tabel BARU/PENDING/PROGRESS/SELESAI,
-dan halaman Tracking tetap bekerja:
-   PROSES  -> In Progress
-   CLOSED  -> Completed  (tanggal selesai diisi otomatis)
-   PENDING -> Waiting Material
-
-CARA PAKAI
-----------
-1. Login dashboard -> buka WORK ORDERS -> klik satu WO.
-2. Di kartu STATUS TIMELINE: isi nama pengerja, tanggal,
-   pilih PROSES/CLOSED/PENDING, tulis deskripsi -> SIMPAN STATUS.
-3. Baris 2, 3, 4 di timeline otomatis terisi nilai terbaru;
-   ACTIVITY TIMELINE juga mencatat "Pengerjaan oleh <nama>".
-
-CARA PASANG — 7 FILE (semua REPLACE, tidak ada file baru)
+CARA PASANG — 22 FILE (semua REPLACE, tidak ada file baru)
 ---------------------------------------------------------
 Cara termudah:
-1. Ekstrak "update-revisi-14.zip".
-2. Copy folder "src" dari dalam zip ke C:\program\website-WO\
-   -> pilih REPLACE bila ditanya.
+1. Ekstrak "update-revisi-15.zip".
+2. Copy folder "src" + file "index.html" dari dalam zip ke
+   C:\program\website-WO\ -> pilih REPLACE bila ditanya.
 
-Daftar 7 file (kalau copy satu per satu — REPLACE semua):
-   src\components\Timeline\StatusTimeline.tsx
-   src\components\Timeline\StatusTimeline.module.css
-   src\utils\wo.ts
+Daftar file (kalau copy satu per satu — REPLACE semua):
+   index.html
    src\services\workOrderService.ts
-   src\hooks\useWorkOrders.tsx
-   src\pages\Dashboard\WorkOrderDetail\WorkOrderDetail.tsx
-   (plus 1 file README ini)
+   src\components\FloatingAction\FloatingAction.tsx
+   src\components\Footer\Footer.tsx
+   src\components\Hero\Hero.tsx
+   src\components\Navbar\Navbar.tsx
+   src\components\WorkOrderForm\WorkOrderForm.tsx
+   src\components\charts\PriorityChart.tsx
+   src\components\charts\StatusChart.tsx
+   src\components\dashboard\WorkOrderTable\WorkOrderTable.tsx
+   src\components\ui\PriorityBadge\PriorityBadge.tsx
+   src\components\ui\StatusBadge\StatusBadge.tsx
+   src\layouts\DashboardLayout\Sidebar.tsx
+   src\layouts\DashboardLayout\Topbar.tsx
+   src\pages\Dashboard\DashboardHome\DashboardHome.tsx
+   src\pages\Dashboard\Reports\Reports.tsx
+   src\pages\Dashboard\Settings\Settings.tsx
+   src\pages\Dashboard\Technicians\Technicians.tsx
+   src\pages\Dashboard\Users\Users.tsx
+   src\pages\Dashboard\WorkOrders\WorkOrders.tsx
+   src\pages\Divisions\Divisions.tsx
+   src\pages\Home\Home.tsx
+   src\pages\Login\Login.tsx
+   src\pages\Tracking\Tracking.tsx
+   src\pages\WorkOrder\WorkOrder.tsx
 
 LALU:
 3. Terminal VSCode:
@@ -65,21 +98,21 @@ LALU:
      git add -A
      git status
 
-   Pastikan muncul "modified:" untuk 6 file di atas.
+   Pastikan muncul "modified:" untuk file-file di atas.
 4. Lanjut:
 
-     git commit -m "revisi 14: status timeline sederhana - pengerjaan, tanggal, status, deskripsi"
+     git commit -m "revisi 15: seluruh tampilan bahasa indonesia"
      git push
 
 5. vercel.com > Deployments > tunggu HIJAU "Ready".
-6. Buka website > buka detail satu work order > Ctrl+Shift+R.
+6. Buka website > Ctrl+Shift+R (clear cache).
 
 UJI CEPAT SETELAH DEPLOY
 ------------------------
-1. Buka satu WO -> kartu STATUS TIMELINE kini 4 baris, tidak
-   lagi 6 langkah.
-2. Isi form: nama teknisi, tanggal, pilih PROSES, deskripsi ->
-   SIMPAN -> baris "Pengerjaan oleh" berubah jadi nama itu,
-   baris Status jadi "Proses".
-3. Pilih CLOSED -> status jadi Completed dan WO masuk grup
-   SELESAI/RIWAYAT di halaman Work Orders.
+1. Beranda: judul & tombol sudah Indonesia.
+2. Login: tombol MASUK, "Ingat saya".
+3. Dashboard: menu kiri & kartu atas semua Indonesia.
+4. Work Orders: badge status "Baru/Dikerjakan/Selesai",
+   filter dropdown label Indonesia.
+5. Tracking: masukkan no. tracking - label info grid
+   Indonesia, badge LANGSUNG.

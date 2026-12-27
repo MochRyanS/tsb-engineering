@@ -42,7 +42,7 @@ export default function Users() {
                                 <td>{u.division ?? "—"}</td>
                                 <td>{u.email}</td>
                                 <td>{formatDateTime(u.lastLogin)}</td>
-                                <td><span className={styles.active}>Active</span></td>
+                                <td><span className={styles.active}>Aktif</span></td>
                             </tr>
                         ))}
                     </tbody>

@@ -12,6 +12,12 @@ import { fadeUp, stagger, viewportOnce } from "../../utils/animations";
 import styles from "./Home.module.css";
 
 const STATUS_CLASS = { Available: styles.sOk, Busy: styles.sBusy, "Emergency Response": styles.sEmergency };
+/* REVISI 15: label status divisi Bahasa Indonesia (tampilan saja). */
+const STATUS_LABEL: Record<string, string> = {
+    Available: "Tersedia",
+    Busy: "Sibuk",
+    "Emergency Response": "Respons Darurat",
+};
 const CHECKS = [
     "Keandalan utilitas, genset, dan jaringan listrik taman",
     "Struktur bangunan, jalan, dan fasilitas pengunjung",
@@ -46,7 +52,7 @@ export default function Home() {
                             </span>
                         </motion.div>
                         <motion.div variants={fadeUp}>
-                            <SectionHeader eyebrow="SEC / 01 — INTRODUCTION" title="Engineering Behind the Experience" />
+                            <SectionHeader eyebrow="BAG / 01 — PENGENALAN" title="Engineering di Balik Setiap Pengalaman" />
                             <p className={styles.introText}>
                                 Departemen Engineering Taman Safari Bogor bertanggung jawab dalam menjaga keandalan
                                 fasilitas, utilitas, infrastruktur, dan sistem pendukung operasional agar seluruh
@@ -57,8 +63,7 @@ export default function Home() {
                                     <li key={c}><CheckCircle2 size={17} />{c}</li>
                                 ))}
                             </ul>
-                            <Link to="/divisions" className={styles.introMore}>LIHAT DIVISI KAMI<ArrowRight size={15} /></Link>
-                        </motion.div>
+                            <Link to="/divisions" className={styles.introMore}>LIHAT DIVISI KAMI<ArrowRight size={15} /></Link>                        </motion.div>
                     </motion.div>
                 </div>
             </section>
@@ -66,7 +71,7 @@ export default function Home() {
             {/* ——— DIVISIONS ——— */}
             <section className="section">
                 <div className="container">
-                    <SectionHeader eyebrow="SEC / 02 — DIVISIONS" title="Our Engineering Divisions"
+                    <SectionHeader eyebrow="BAG / 02 — DIVISI" title="Divisi Engineering Kami"
                         desc="Empat divisi teknis bekerja sebagai satu sistem untuk menjaga seluruh aset taman." />
                     <div className={styles.divGrid}>
                         {DIVISIONS.map((d, i) => <DivisionCard key={d} division={d} index={i} />)}
@@ -79,7 +84,7 @@ export default function Home() {
                 <div className="container">
                     <div className={styles.liveGrid}>
                         <div>
-                            <SectionHeader eyebrow="SEC / 04 — LIVE STATUS" title="Engineering Live Status" />
+                            <SectionHeader eyebrow="BAG / 04 — STATUS LANGSUNG" title="Status Engineering Terkini" />
                             <div className={styles.liveMeta}>
                                 <span className={styles.liveTag}><i className={styles.liveBlink} />LIVE</span>
                                 <span className={styles.liveClock}>{clock} WIB</span>
@@ -97,7 +102,7 @@ export default function Home() {
                                         {d}
                                     </span>
                                     <span className={[styles.liveStatus, STATUS_CLASS[liveStatus[d]]].join(" ")}>
-                                        <i className={styles.pulseDot} />{liveStatus[d]}
+                                        <i className={styles.pulseDot} />{STATUS_LABEL[liveStatus[d]] ?? liveStatus[d]}
                                     </span>
                                 </li>
                             ))}
@@ -113,10 +118,10 @@ export default function Home() {
                 <span className={styles.ctaGhost} aria-hidden="true">ENGINEERING</span>
                 <div className="container" style={{ position: "relative", zIndex: 2, textAlign: "center" }}>
                     <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce}>
-                        <span className={styles.ctaEyebrow}>SEC / 05 — SUPPORT</span>
-                        <h2 className={styles.ctaTitle}>NEED ENGINEERING<br />SUPPORT?</h2>
-                        <p className={styles.ctaDesc}>Submit a maintenance request and let our engineering team take care of it.</p>
-                        <Link to="/work-order" className={styles.ctaBtn}>CREATE WORK ORDER<ArrowRight size={16} /></Link>
+                        <span className={styles.ctaEyebrow}>SEC / 05 — DUKUNGAN</span>
+                        <h2 className={styles.ctaTitle}>BUTUH BANTUAN<br />ENGINEERING?</h2>
+                        <p className={styles.ctaDesc}>Ajukan permintaan perbaikan dan biarkan tim engineering kami yang menanganinya.</p>
+                        <Link to="/work-order" className={styles.ctaBtn}>BUAT WORK ORDER<ArrowRight size={16} /></Link>
                     </motion.div>
                 </div>
             </section>

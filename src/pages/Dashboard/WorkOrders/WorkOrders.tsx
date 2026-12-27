@@ -11,19 +11,25 @@ import WorkOrderTable from '../../../components/dashboard/WorkOrderTable/WorkOrd
 import { useAuth } from '../../../hooks/useAuth';
 import styles from './WorkOrders.module.css';
 
-const STATUS_FILTERS = [
-  'New',
-  'Waiting Verification',
-  'Assigned',
-  'Verified',
-  'In Progress',
-  'Waiting Material',
-  'Quality Check',
-  'Completed',
-  'Cancelled',
+/* REVISI 15: opsi filter status tampil dalam Bahasa Indonesia;
+   value (compare) tetap memakai nilai data asli. */
+const STATUS_FILTERS: Array<{ value: string; label: string }> = [
+  { value: 'New', label: 'Baru' },
+  { value: 'Waiting Verification', label: 'Menunggu Verifikasi' },
+  { value: 'Assigned', label: 'Ditugaskan' },
+  { value: 'Verified', label: 'Terverifikasi' },
+  { value: 'In Progress', label: 'Dikerjakan' },
+  { value: 'Waiting Material', label: 'Menunggu Material' },
+  { value: 'Quality Check', label: 'Pemeriksaan Mutu' },
+  { value: 'Completed', label: 'Selesai' },
+  { value: 'Cancelled', label: 'Dibatalkan' },
 ];
 
-const PRIORITY_FILTERS = ['HIGH', 'MID', 'LOW'];
+const PRIORITY_FILTERS: Array<{ value: string; label: string }> = [
+  { value: 'High', label: 'TINGGI' },
+  { value: 'Mid', label: 'SEDANG' },
+  { value: 'Low', label: 'RENDAH' },
+];
 
 export default function WorkOrders() {
   const { user } = useAuth();
@@ -195,8 +201,8 @@ export default function WorkOrders() {
         >
           <option value="">Semua Status</option>
           {STATUS_FILTERS.map((s) => (
-            <option key={s} value={s}>
-              {s}
+            <option key={s.value} value={s.value}>
+              {s.label}
             </option>
           ))}
         </select>
@@ -207,8 +213,8 @@ export default function WorkOrders() {
         >
           <option value="">Semua Prioritas</option>
           {PRIORITY_FILTERS.map((p) => (
-            <option key={p} value={p}>
-              {p}
+            <option key={p.value} value={p.value}>
+              {p.label}
             </option>
           ))}
         </select>

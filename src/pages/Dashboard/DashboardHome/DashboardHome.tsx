@@ -16,12 +16,13 @@ import styles from "./DashboardHome.module.css";
 
 interface StatDef { key: string; label: string; icon: LucideIcon; tone: "dark" | "info" | "warn" | "ok" | "danger"; }
 
+/* REVISI 15: label kartu statistik Bahasa Indonesia. */
 const STATS: StatDef[] = [
-  { key: "total", label: "Total Work Orders", icon: ClipboardList, tone: "dark" },
-  { key: "new", label: "New Requests", icon: Sparkles, tone: "info" },
-  { key: "progress", label: "In Progress", icon: HardHat, tone: "warn" },
-  { key: "completed", label: "Completed", icon: CheckCircle2, tone: "ok" },
-  { key: "urgent", label: "High Priority", icon: AlertTriangle, tone: "danger" },
+  { key: "total", label: "Total Work Order", icon: ClipboardList, tone: "dark" },
+  { key: "new", label: "Permintaan Baru", icon: Sparkles, tone: "info" },
+  { key: "progress", label: "Sedang Dikerjakan", icon: HardHat, tone: "warn" },
+  { key: "completed", label: "Selesai", icon: CheckCircle2, tone: "ok" },
+  { key: "urgent", label: "Prioritas Tinggi", icon: AlertTriangle, tone: "danger" },
 ];
 
 export default function DashboardHome() {
@@ -47,8 +48,8 @@ export default function DashboardHome() {
     total: scoped.length,
     new: scoped.filter((w) => woStatusGroup(w.status) === "baru").length,
     progress: scoped.filter((w) => woStatusGroup(w.status) === "progress").length,
-    completed: scoped.filter((w) => statusMetaOf(w.status).label === "Completed").length,
-    urgent: scoped.filter((w) => priorityMetaOf(w.priority).label === "HIGH" && !isHistoryStatus(w.status)).length,
+    completed: scoped.filter((w) => isHistoryStatus(w.status) && normalizeStatusKey(w.status) !== "cancelled" && normalizeStatusKey(w.status) !== "canceled" && normalizeStatusKey(w.status) !== "dibatalkan").length,
+    urgent: scoped.filter((w) => normalizeStatusKey(w.priority) === "high" && !isHistoryStatus(w.status)).length,
   }), [scoped]);
 
   const trend = useMemo(() => {
@@ -74,7 +75,7 @@ export default function DashboardHome() {
     for (const wo of scoped) {
       const m = new Date(wo.createdAt).toLocaleDateString("id-ID", { month: "short", year: "2-digit" });
       const i = idx.get(m);
-      if (i !== undefined) { months[i].total++; if (statusMetaOf(wo.status).label === "Completed") months[i].completed++; }
+      if (i !== undefined) { months[i].total++; if (isHistoryStatus(wo.status)) months[i].completed++; }
     }
     return months;
   }, [scoped]);
@@ -163,8 +164,7 @@ export default function DashboardHome() {
         <header className={styles.panelHead}>
           <h3>WORK ORDER TERBARU</h3>
           <Link to="/dashboard/work-orders" className={styles.seeAll}>Lihat semua<ArrowRight size={14} /></Link>
-        </header>
-        <WorkOrderTable orders={recent} compact />
+        </header>        <WorkOrderTable orders={recent} compact />
       </motion.section>
     </div>
   );

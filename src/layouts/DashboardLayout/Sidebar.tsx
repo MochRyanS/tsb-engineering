@@ -8,16 +8,17 @@ import { useAuth } from "../../hooks/useAuth";
 import styles from "./DashboardLayout.module.css";
 
 interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean; }
+/* REVISI 15: label menu sidebar Bahasa Indonesia. */
 const NAV: NavItem[] = [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, end: true },
-    { to: "/dashboard/work-orders", label: "Work Orders", icon: ClipboardList },
-    { to: "/dashboard/my-tasks", label: "My Tasks", icon: Wrench },
-    { to: "/dashboard/technicians", label: "Technicians", icon: Users },
-    { to: "/dashboard/divisions", label: "Divisions", icon: Building2 },
-    { to: "/dashboard/locations", label: "Locations", icon: MapPin },
-    { to: "/dashboard/reports", label: "Reports", icon: BarChart3 },
-    { to: "/dashboard/users", label: "Users", icon: UserCog },
-    { to: "/dashboard/settings", label: "Settings", icon: Settings },
+    { to: "/dashboard", label: "Dasbor", icon: LayoutDashboard, end: true },
+    { to: "/dashboard/work-orders", label: "Work Order", icon: ClipboardList },
+    { to: "/dashboard/my-tasks", label: "Tugas Saya", icon: Wrench },
+    { to: "/dashboard/technicians", label: "Teknisi", icon: Users },
+    { to: "/dashboard/divisions", label: "Divisi", icon: Building2 },
+    { to: "/dashboard/locations", label: "Lokasi", icon: MapPin },
+    { to: "/dashboard/reports", label: "Laporan", icon: BarChart3 },
+    { to: "/dashboard/users", label: "Pengguna", icon: UserCog },
+    { to: "/dashboard/settings", label: "Pengaturan", icon: Settings },
 ];
 
 /* REVISI 13: menu khusus manajemen akun & sistem — hanya untuk Admin.
@@ -36,7 +37,7 @@ export function Sidebar({ open, onClose, collapsed, onToggleCollapse }: SidebarP
                 {!collapsed && (
                     <span className={styles.brandText}>
                         <strong>ENGINEERING</strong>
-                        <small>DASH · TSB</small>
+                        <small>TSB · DASBOR</small>
                     </span>
                 )}
             </div>

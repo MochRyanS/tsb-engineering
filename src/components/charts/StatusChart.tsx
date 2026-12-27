@@ -6,10 +6,26 @@ import type { WorkOrderStatus } from "../../types";
 
 /* REVISI 12: name diperlebar ke string — donut status kini menerima label
    hasil normalisasi (mis. "On Progress" → "In Progress") sehingga varian
-   penulisan lama tetap terhitung; warna tak dikenal memakai abu-abu. */
+   penulisan lama tetap terhitung; warna tak dikenal memakai abu-abu.
+   REVISI 15: label yang dikirim DashboardHome sudah Bahasa Indonesia
+   ("Selesai", "Dikerjakan", dst.) — peta LABEL_COLORS menerjemahkan
+   label Indonesia kembali ke warna status aslinya. */
 export interface StatusPoint { name: string; value: number; }
 
-const colorOf = (name: string) => STATUS_COLORS[name as WorkOrderStatus] ?? "#6B756F";
+const LABEL_COLORS: Record<string, string> = {
+    Baru: STATUS_COLORS.New,
+    Dikirim: STATUS_COLORS.New,
+    "Menunggu Verifikasi": STATUS_COLORS.Verified,
+    Terverifikasi: STATUS_COLORS.Verified,
+    Ditugaskan: STATUS_COLORS.Assigned,
+    Dikerjakan: STATUS_COLORS["In Progress"],
+    "Menunggu Material": STATUS_COLORS["Waiting Material"],
+    "Pemeriksaan Mutu": STATUS_COLORS["Quality Check"],
+    Selesai: STATUS_COLORS.Completed,
+    Dibatalkan: STATUS_COLORS.Cancelled,
+};
+
+const colorOf = (name: string) => LABEL_COLORS[name] ?? STATUS_COLORS[name as WorkOrderStatus] ?? "#6B756F";
 
 export default function StatusChart({ data }: { data: StatusPoint[] }) {
     const total = data.reduce((s, d) => s + d.value, 0);

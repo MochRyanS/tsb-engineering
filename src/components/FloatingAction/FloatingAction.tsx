@@ -13,7 +13,7 @@ export default function FloatingAction() {
             whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}
         >
             <Plus size={18} strokeWidth={2.5} />
-            <span>CREATE WORK ORDER</span>
+            <span>BUAT WORK ORDER</span>
         </motion.a>
     );
 }

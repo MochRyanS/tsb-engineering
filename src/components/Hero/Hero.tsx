@@ -38,37 +38,37 @@ export default function Hero() {
 
             <motion.div className={styles.content} style={{ opacity: contentOpacity }}>
                 <motion.p className={styles.eyebrow} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.6 }}>
-                    <span className={styles.eyebrowDot} />ENGINEERING DEPARTMENT — TAMAN SAFARI BOGOR
+                    <span className={styles.eyebrowDot} />DEPARTEMEN ENGINEERING — TAMAN SAFARI BOGOR
                 </motion.p>
                 <h1 className={styles.title}>
-                    <motion.span custom={0} variants={line} initial="hidden" animate="visible" className={styles.lineBlock}>Keeping Every Experience</motion.span>
-                    <motion.span custom={1} variants={line} initial="hidden" animate="visible" className={styles.lineBlock}>Safe, Comfortable</motion.span>
-                    <motion.span custom={2} variants={line} initial="hidden" animate="visible" className={[styles.lineBlock, styles.accentLine].join(" ")}>&amp; Running.</motion.span>
+                    <motion.span custom={0} variants={line} initial="hidden" animate="visible" className={styles.lineBlock}>Menjaga Setiap Pengalaman</motion.span>
+                    <motion.span custom={1} variants={line} initial="hidden" animate="visible" className={styles.lineBlock}>Tetap Aman, Nyaman</motion.span>
+                    <motion.span custom={2} variants={line} initial="hidden" animate="visible" className={[styles.lineBlock, styles.accentLine].join(" ")}>&amp; Berjalan.</motion.span>
                 </h1>
                 <motion.p className={styles.sub} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.6 }}>
                     Dari kelistrikan hingga struktur bangunan — kami menjaga keandalan setiap fasilitas
                     agar jutaan pengalaman pengunjung berjalan aman, nyaman, dan tanpa henti.
                 </motion.p>
                 <motion.div className={styles.cta} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.85, duration: 0.45 }}>
-                    <a href="#/work-order" className={styles.btnPrimary}>CREATE WORK ORDER<ArrowRight size={16} /></a>
-                    <a href="#/divisions" className={styles.btnGhost}>OUR DIVISIONS</a>
+                    <a href="#/work-order" className={styles.btnPrimary}>BUAT WORK ORDER<ArrowRight size={16} /></a>
+                    <a href="#/divisions" className={styles.btnGhost}>DIVISI KAMI</a>
                 </motion.div>
             </motion.div>
 
             <div className={styles.chips} aria-hidden="true">
                 <motion.div className={styles.chip} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0, y: [0, -10, 0] }} transition={{ opacity: { delay: 1.1 }, y: { repeat: Infinity, duration: 5, ease: "easeInOut" } }}>
-                    <Activity size={13} />SYS — MONITORING 24/7
+                    <Activity size={13} />PEMANTAUAN SISTEM — 24/7
                 </motion.div>
                 <motion.div className={styles.chip} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0, y: [0, -12, 0] }} transition={{ opacity: { delay: 1.35 }, y: { repeat: Infinity, duration: 6.5, ease: "easeInOut", delay: 0.6 } }}>
                     <ShieldAlert size={13} />WO-2026-00028 / URGENT / ELECTRICAL
                 </motion.div>
                 <motion.div className={styles.chip} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0, y: [0, -8, 0] }} transition={{ opacity: { delay: 1.6 }, y: { repeat: Infinity, duration: 4.5, ease: "easeInOut", delay: 1.1 } }}>
-                    <Gauge size={13} />UTILITIES UPTIME — 99.2%
+                    <Gauge size={13} />KEANDALAN UTILITAS — 99,2%
                 </motion.div>
             </div>
 
             <div className={styles.scrollCue} aria-hidden="true">
-                <span className={styles.cueLine} />SCROLL
+                <span className={styles.cueLine} />GULIR
             </div>
         </section>
     );

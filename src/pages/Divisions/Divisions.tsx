@@ -15,8 +15,8 @@ export default function Divisions() {
             <section className={styles.pageHead}>
                 <div className="container">
                     <motion.div variants={fadeUp} initial="hidden" animate="visible">
-                        <span className={styles.eyebrow}>DIVISIONS — FOUR UNITS, ONE SYSTEM</span>
-                        <h1 className={styles.title}>Our Engineering<br />Divisions</h1>
+                        <span className={styles.eyebrow}>DIVISI — EMPAT UNIT, SATU SISTEM</span>
+                        <h1 className={styles.title}>Divisi Engineering<br />Kami</h1>
                     </motion.div>
                 </div>
             </section>
@@ -42,8 +42,7 @@ export default function Divisions() {
                                         {d.scope.map((s) => <span key={s} className={styles.chip}>{s}</span>)}
                                     </div>
                                     {/* Kepala divisi dihapus dari tampilan (Revisi 11) */}
-                                    <Link to="/work-order" className={styles.divCta}>AJUKAN WORK ORDER<ArrowRight size={15} /></Link>
-                                </div>
+                                    <Link to="/work-order" className={styles.divCta}>AJUKAN WORK ORDER<ArrowRight size={15} /></Link>                                </div>
                             </motion.article>
                         );
                     })}

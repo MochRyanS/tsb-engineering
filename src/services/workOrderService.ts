@@ -118,22 +118,26 @@ function prettifyLabel(v: unknown): string {
   return s.replace(/\s+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/* REVISI 15: label status kini BAHASA INDONESIA.
+   Nilai data TIDAK diubah (New / In Progress / Completed dst. tetap
+   tersimpan & dibandingkan); hanya tampilan label yang diterjemahkan
+   via statusMetaOf().label. */
 export const STATUS_META: Record<string, { label: string; tone: string }> = {
-  new: { label: 'New', tone: 'blue' },
-  submitted: { label: 'Submitted', tone: 'blue' },
-  'waiting for verification': { label: 'Waiting Verification', tone: 'blue' },
-  verified: { label: 'Verified', tone: 'teal' },
-  assigned: { label: 'Assigned', tone: 'sky' },
-  'in progress': { label: 'In Progress', tone: 'amber' },
-  'on progress': { label: 'In Progress', tone: 'amber' },
-  'waiting material': { label: 'Waiting Material', tone: 'orange' },
-  'quality check': { label: 'Quality Check', tone: 'violet' },
-  completed: { label: 'Completed', tone: 'green' },
-  done: { label: 'Completed', tone: 'green' },
-  selesai: { label: 'Completed', tone: 'green' },
-  cancelled: { label: 'Cancelled', tone: 'red' },
-  canceled: { label: 'Cancelled', tone: 'red' },
-  dibatalkan: { label: 'Cancelled', tone: 'red' },
+  new: { label: 'Baru', tone: 'blue' },
+  submitted: { label: 'Dikirim', tone: 'blue' },
+  'waiting for verification': { label: 'Menunggu Verifikasi', tone: 'blue' },
+  verified: { label: 'Terverifikasi', tone: 'teal' },
+  assigned: { label: 'Ditugaskan', tone: 'sky' },
+  'in progress': { label: 'Dikerjakan', tone: 'amber' },
+  'on progress': { label: 'Dikerjakan', tone: 'amber' },
+  'waiting material': { label: 'Menunggu Material', tone: 'orange' },
+  'quality check': { label: 'Pemeriksaan Mutu', tone: 'violet' },
+  completed: { label: 'Selesai', tone: 'green' },
+  done: { label: 'Selesai', tone: 'green' },
+  selesai: { label: 'Selesai', tone: 'green' },
+  cancelled: { label: 'Dibatalkan', tone: 'red' },
+  canceled: { label: 'Dibatalkan', tone: 'red' },
+  dibatalkan: { label: 'Dibatalkan', tone: 'red' },
 };
 
 export function statusMetaOf(status: unknown): { label: string; tone: string } {
@@ -180,13 +184,14 @@ export function isProgressStatus(status: unknown): boolean {
   return woStatusGroup(status) === 'progress';
 }
 
+/* REVISI 15: label prioritas dalam Bahasa Indonesia. */
 export const PRIORITY_META: Record<string, { label: string; tone: string }> = {
-  high: { label: 'HIGH', tone: 'red' },
-  urgent: { label: 'HIGH', tone: 'red' },
-  mid: { label: 'MID', tone: 'amber' },
-  medium: { label: 'MID', tone: 'amber' },
-  normal: { label: 'MID', tone: 'amber' },
-  low: { label: 'LOW', tone: 'green' },
+  high: { label: 'TINGGI', tone: 'red' },
+  urgent: { label: 'TINGGI', tone: 'red' },
+  mid: { label: 'SEDANG', tone: 'amber' },
+  medium: { label: 'SEDANG', tone: 'amber' },
+  normal: { label: 'SEDANG', tone: 'amber' },
+  low: { label: 'RENDAH', tone: 'green' },
 };
 
 export function priorityMetaOf(priority: unknown): { label: string; tone: string } {

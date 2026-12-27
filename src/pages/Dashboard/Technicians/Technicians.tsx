@@ -31,6 +31,13 @@ interface TechRow {
   status: 'Available' | 'On Duty' | 'Off Duty' | string;
 }
 
+/** Label ketersediaan teknisi Bahasa Indonesia (REVISI 15). */
+const STATUS_LABEL: Record<string, string> = {
+  'Available': 'Tersedia',
+  'On Duty': 'Sedang Tugas',
+  'Off Duty': 'Tidak Bertugas',
+};
+
 /** Daftar teknisi tetap (master roster) — identitas & ketersediaan.
  *  Silakan sesuaikan dengan teknisi asli departemen Engineering. */
 const ROSTER: TechRow[] = [
@@ -184,17 +191,17 @@ export default function Technicians() {
                     {t.role} · {t.division}
                   </span>
                 </div>
-                <span className={[styles.status, statusClass(t.status)].join(' ')}>{t.status}</span>
+                <span className={[styles.status, statusClass(t.status)].join(' ')}>{STATUS_LABEL[t.status] ?? t.status}</span>
               </header>
 
-              <div className={styles.stats}>
+                    <div className={styles.stats}>
                 <div>
                   <strong>{t.activeTasks}</strong>
-                  <span>Active Tasks</span>
+                  <span>Tugas Aktif</span>
                 </div>
                 <div>
                   <strong>{t.completedTasks}</strong>
-                  <span>Completed</span>
+                  <span>Selesai</span>
                 </div>
               </div>
             </motion.article>

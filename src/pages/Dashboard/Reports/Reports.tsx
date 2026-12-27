@@ -60,9 +60,9 @@ export default function Reports() {
             <section className={[styles.filterCard, "no-print"].join(" ")}>
                 <h3 className={styles.filterTitle}><Filter size={14} />FILTER LAPORAN</h3>
                 <div className={styles.filterGrid}>
-                    <label className={styles.fField}><span>Date From</span><input type="date" value={form.from} onChange={(e) => set("from", e.target.value)} /></label>
-                    <label className={styles.fField}><span>Date To</span><input type="date" value={form.to} onChange={(e) => set("to", e.target.value)} /></label>
-                    <label className={styles.fField}><span>Division</span>
+                    <label className={styles.fField}><span>Dari Tanggal</span><input type="date" value={form.from} onChange={(e) => set("from", e.target.value)} /></label>
+                    <label className={styles.fField}><span>Sampai Tanggal</span><input type="date" value={form.to} onChange={(e) => set("to", e.target.value)} /></label>
+                    <label className={styles.fField}><span>Divisi</span>
                         <select value={form.division} onChange={(e) => set("division", e.target.value)}>
                             <option value="">Semua</option>{DIVISIONS.map((d) => <option key={d}>{d}</option>)}
                         </select>
@@ -72,12 +72,12 @@ export default function Reports() {
                             <option value="">Semua</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}
                         </select>
                     </label>
-                    <label className={styles.fField}><span>Priority</span>
+                    <label className={styles.fField}><span>Prioritas</span>
                         <select value={form.priority} onChange={(e) => set("priority", e.target.value)}>
                             <option value="">Semua</option>{PRIORITIES.map((p) => <option key={p}>{p}</option>)}
                         </select>
                     </label>
-                    <label className={styles.fField}><span>Location</span>
+                    <label className={styles.fField}><span>Lokasi</span>
                         <select value={form.location} onChange={(e) => set("location", e.target.value)}>
                             <option value="">Semua</option>{locations.map((l) => <option key={l.id}>{l.name}</option>)}
                         </select>
@@ -94,7 +94,7 @@ export default function Reports() {
 
             <section className={["printArea", styles.summaryGrid].join(" ")}>
                 <div className={styles.sumCard}><strong>{summary.total}</strong><span>Total WO</span></div>
-                <div className={[styles.sumCard, styles.ok].join(" ")}><strong>{summary.completed}</strong><span>Completed</span></div>
+                <div className={[styles.sumCard, styles.ok].join(" ")}><strong>{summary.completed}</strong><span>Selesai</span></div>
                 <div className={[styles.sumCard, styles.warn].join(" ")}><strong>{summary.pending}</strong><span>Pending</span></div>
                 <div className={styles.sumCard}><strong>{formatDuration(summary.avgResponse)}</strong><span>Rata-rata Waktu Respons</span></div>
                 <div className={styles.sumCard}><strong>{formatDuration(summary.avgCompletion)}</strong><span>Rata-rata Waktu Penyelesaian</span></div>

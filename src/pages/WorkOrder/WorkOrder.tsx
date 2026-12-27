@@ -58,6 +58,7 @@ const TEMUAN_DIVISION: Record<string, string> = {
 
 const WORK_TYPE_OPTIONS = ['Project', 'Maintenance'] as const;
 const PRIORITY_OPTIONS = ['HIGH', 'MID', 'LOW'] as const;
+const PRIORITY_LABEL: Record<string, string> = { HIGH: 'TINGGI', MID: 'SEDANG', LOW: 'RENDAH' };
 
 const PRIORITY_NOTES: Record<string, string> = {
   HIGH: 'Pekerjaan yang harus segera dilaksanakan (berhubungan dengan keselamatan pengunjung/karyawan/satwa).',
@@ -162,7 +163,7 @@ export default function WorkOrder() {
     if (!finding.trim()) e.finding = 'Tuliskan temuan/alat yang rusak.';
     if (!reportedAt) e.reportedAt = 'Tanggal dilaporkan wajib diisi.';
     if (!workType) e.workType = 'Pilih jenis pekerjaan.';
-    if (!priority) e.priority = 'Pilih priority scale.';
+    if (!priority) e.priority = 'Pilih tingkat prioritas.';
     if (photos.length === 0) e.photos = 'Lampirkan minimal 1 foto temuan.';
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -250,7 +251,7 @@ export default function WorkOrder() {
         transition={{ duration: 0.45 }}
       >
         <header className={styles.header}>
-          <p className={styles.eyebrow}>ENGINEERING DEPARTMENT</p>
+          <p className={styles.eyebrow}>DEPARTEMEN ENGINEERING</p>
           <h1 className={styles.title}>FORM WORK ORDER</h1>
           <p className={styles.desc}>
             Form ini bertujuan untuk mengorganisir pekerjaan dengan lebih terstruktur dan efisien,
@@ -292,7 +293,7 @@ export default function WorkOrder() {
                   checked={department === 'OTHER'}
                   onChange={() => setDepartment('OTHER')}
                 />
-                <span>OTHER</span>
+                <span>LAINNYA</span>
               </label>
             </div>
             {department === 'OTHER' && (
@@ -438,7 +439,7 @@ export default function WorkOrder() {
           {/* PRIORITY */}
           <section className={styles.field}>
             <label className={styles.label}>
-              PRIORITY SCALE (URGENCY) <span className={styles.req}>*</span>
+              TINGKAT PRIORITAS (URGENSI) <span className={styles.req}>*</span>
             </label>
             <div className={styles.radioRow}>
               {PRIORITY_OPTIONS.map((opt) => (
@@ -456,14 +457,14 @@ export default function WorkOrder() {
                       setErrors((p) => ({ ...p, priority: '' }));
                     }}
                   />
-                  <span>{opt}</span>
+                  <span>{PRIORITY_LABEL[opt] ?? opt}</span>
                 </label>
               ))}
             </div>
             <div className={styles.noteBox}>
               {PRIORITY_OPTIONS.map((p) => (
                 <p key={p}>
-                  <b>{p}</b> — {PRIORITY_NOTES[p]}
+                  <b>{PRIORITY_LABEL[p] ?? p}</b> — {PRIORITY_NOTES[p]}
                 </p>
               ))}
             </div>

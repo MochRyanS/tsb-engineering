@@ -46,7 +46,7 @@ export default function Login() {
                         <strong>ENGINEERING</strong>
                         <small>TAMAN SAFARI BOGOR</small>
                     </div>
-                    <p className={styles.quote}>“Keeping Every Experience Safe, Comfortable & Running.”</p>
+                    <p className={styles.quote}>“Menjaga Setiap Pengalaman Tetap Aman, Nyaman & Berjalan.”</p>
                 </div>
             </div>
 
@@ -62,14 +62,14 @@ export default function Login() {
                         <div className={styles.row}>
                             <label className={styles.remember}>
                                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-                                Remember me
+                                Ingat saya
                             </label>
                             <button type="button" className={styles.forgot}
-                                onClick={() => push("info", "Silakan hubungi Engineering Office (Ext. 350) untuk reset password.")}>
-                                Forgot password?
+                                onClick={() => push("info", "Silakan hubungi Engineering Office (Ext. 350) untuk reset kata sandi.")}>
+                                Lupa kata sandi?
                             </button>
                         </div>
-                        <Button type="submit" variant="primary" size="lg" loading={loading} icon={LogIn}>LOGIN</Button>
+                        <Button type="submit" variant="primary" size="lg" loading={loading} icon={LogIn}>MASUK</Button>
                     </form>
                 </motion.div>
             </div>

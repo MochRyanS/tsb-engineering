@@ -55,7 +55,7 @@ export default function Settings() {
             </section>
 
             <section className={styles.card}>
-                <h3 className={styles.title}>NOTIFICATION PREFERENCES</h3>
+                <h3 className={styles.title}>PREFERENSI NOTIFIKASI</h3>
                 <ul className={styles.prefs}>
                     {TOGGLES.map(([key, label, desc]) => (
                         <li key={key}>
@@ -79,7 +79,7 @@ export default function Settings() {
                     <span>Anda masuk sebagai <strong>{user?.username}</strong>. Keluar dari dashboard pada perangkat ini.</span>
                     <Button variant="danger" icon={LogOut} onClick={logout}>KELUAR</Button>
                 </div>
-                <p className={styles.version}>ENGINEERING WO SYSTEM v1.0 — PROTOTYPE</p>
+                <p className={styles.version}>SISTEM WORK ORDER ENGINEERING v1.0 — PROTOTIPE</p>
             </section>
         </div>
     );

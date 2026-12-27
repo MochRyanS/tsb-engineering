@@ -3,11 +3,12 @@ import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, LayoutDashboard } from 'lucide-react';
 import styles from './Navbar.module.css';
 
+/* REVISI 15: label navigasi Bahasa Indonesia. */
 const LINKS = [
-  { to: '/', label: 'HOME', end: true },
-  { to: '/divisions', label: 'DIVISIONS' },
+  { to: '/', label: 'BERANDA', end: true },
+  { to: '/divisions', label: 'DIVISI' },
   { to: '/work-order', label: 'WORK ORDER' },
-  { to: '/tracking', label: 'TRACKING' },
+  { to: '/tracking', label: 'PELACAKAN' },
 ];
 
 export default function Navbar() {
@@ -46,7 +47,7 @@ export default function Navbar() {
         <div className={styles.right}>
           <Link to="/dashboard" className={styles.cta}>
             <LayoutDashboard size={15} />
-            DASHBOARD
+            DASBOR
           </Link>
           <button
             type="button"
@@ -74,7 +75,7 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link to="/dashboard" className={styles.mCta} onClick={() => setOpen(false)}>
-            <LayoutDashboard size={15} /> DASHBOARD
+            <LayoutDashboard size={15} /> DASBOR
           </Link>
         </nav>
       )}

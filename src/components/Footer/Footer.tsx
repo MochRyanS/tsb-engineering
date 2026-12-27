@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { HardHat, MapPin, Phone, Clock } from "lucide-react";
 import styles from "./Footer.module.css";
 
+/* REVISI 15: label footer Bahasa Indonesia (Facilities dihapus
+   dari tautan cepat karena halamannya sudah tidak ada). */
 const QUICK = [
-    { to: "/", label: "Home" },
-    { to: "/divisions", label: "Divisions" },
-    { to: "/facilities", label: "Facilities" },
+    { to: "/", label: "Beranda" },
+    { to: "/divisions", label: "Divisi" },
     { to: "/work-order", label: "Work Order" },
+    { to: "/tracking", label: "Pelacakan" },
 ];
 const ENGINEERING = ["Electrical", "Mechanical", "Civil", "Plumbing"];
 
@@ -31,11 +33,11 @@ export default function Footer() {
                     React.createElement(
                         "span",
                         null,
-                        React.createElement("strong", null, "ENGINEERING DEPARTMENT"),
+                        React.createElement("strong", null, "DEPARTEMEN ENGINEERING"),
                         React.createElement("small", null, "TAMAN SAFARI BOGOR")
                     )
                 ),
-                React.createElement("p", { className: styles.tagline }, "“Keeping Every Experience Safe, Comfortable & Running.”"),
+                React.createElement("p", { className: styles.tagline }, "“Menjaga Setiap Pengalaman Tetap Aman, Nyaman & Berjalan.”"),
                 React.createElement(
                     "ul",
                     { className: styles.contact },
@@ -49,20 +51,20 @@ export default function Footer() {
                         "li",
                         null,
                         React.createElement(Phone, { size: 14 }),
-                        "Ext. 350 — Engineering Office"
+                        "Ext. 350 — Kantor Engineering"
                     ),
                     React.createElement(
                         "li",
                         null,
                         React.createElement(Clock, { size: 14 }),
-                        "Standby 24/7 untuk kondisi darurat"
+                        "Siaga 24/7 untuk kondisi darurat"
                     )
                 )
             ),
             React.createElement(
                 "nav",
                 { className: styles.col, "aria-label": "Tautan cepat" },
-                React.createElement("h4", null, "QUICK LINKS"),
+                React.createElement("h4", null, "TAUTAN CEPAT"),
                 ...quickLinks
             ),
             React.createElement(
@@ -90,8 +92,8 @@ export default function Footer() {
         React.createElement(
             "div",
             { className: styles.bottom },
-            React.createElement("span", null, "© 2026 Engineering Department — Taman Safari Bogor"),
-            React.createElement("span", { className: styles.version }, "INTERNAL SYSTEM v1.0")
+                    React.createElement("span", null, "© 2026 Departemen Engineering — Taman Safari Bogor"),
+                    React.createElement("span", { className: styles.version }, "SISTEM INTERNAL v1.0")
         )
     );
 }

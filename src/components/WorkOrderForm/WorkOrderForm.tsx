@@ -117,15 +117,15 @@ export default function WorkOrderForm() {
                 </header>
 
                 <div className={styles.note}>
-                    <span className={styles.noteTitle}>NOTE — TINGKAT URGENSI</span>
+                    <span className={styles.noteTitle}>CATATAN — TINGKAT URGENSI</span>
                     <div className={styles.noteItem}><i className={`${styles.noteDot} ${styles.ndHigh}`} />
-                        <span><strong>HIGH URGENCY</strong> — pekerjaan yang harus segera ditangani karena berkaitan dengan keselamatan.</span>
+                        <span><strong>URGENSI TINGGI</strong> — pekerjaan yang harus segera ditangani karena berkaitan dengan keselamatan.</span>
                     </div>
                     <div className={styles.noteItem}><i className={`${styles.noteDot} ${styles.ndMid}`} />
-                        <span><strong>MID URGENCY</strong> — pekerjaan yang perlu segera ditangani, namun tidak darurat.</span>
+                        <span><strong>URGENSI SEDANG</strong> — pekerjaan yang perlu segera ditangani, namun tidak darurat.</span>
                     </div>
                     <div className={styles.noteItem}><i className={`${styles.noteDot} ${styles.ndLow}`} />
-                        <span><strong>LOW URGENCY</strong> — pekerjaan yang dapat ditunda atau memiliki dampak kecil.</span>
+                        <span><strong>URGENSI RENDAH</strong> — pekerjaan yang dapat ditunda atau memiliki dampak kecil.</span>
                     </div>
                 </div>
 
@@ -205,7 +205,7 @@ export default function WorkOrderForm() {
                     </fieldset>
 
                     <fieldset className={styles.question}>
-                        <legend className={styles.qLabel}>PRIORITY SCALE (URGENT) <span className={styles.req}>*</span></legend>
+                        <legend className={styles.qLabel}>TINGKAT PRIORITAS (URGENSI) <span className={styles.req}>*</span></legend>
                         <div className={styles.chips} role="radiogroup" aria-label="Prioritas">
                             {PRIORITIES.map((p) => (
                                 <button type="button" key={p} role="radio" aria-checked={form.priority === p}
@@ -246,7 +246,7 @@ export default function WorkOrderForm() {
 
                 <div className={styles.submitWrap}>
                     <div className={styles.submitRow}>
-                        <Button type="submit" variant="primary" size="lg" loading={submitting}>SUBMIT WORK ORDER</Button>
+                        <Button type="submit" variant="primary" size="lg" loading={submitting}>KIRIM WORK ORDER</Button>
                     </div>
                 </div>
             </form>

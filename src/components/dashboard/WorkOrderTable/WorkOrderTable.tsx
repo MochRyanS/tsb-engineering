@@ -59,11 +59,11 @@ export default function WorkOrderTable(props: TableProps) {
               <th>NO. TRACKING</th>
               <th>TANGGAL</th>
               <th>PELAPOR</th>
-              <th>DEPARTEMENT</th>
+              <th>DEPARTEMEN</th>
               <th>LOKASI</th>
               <th>PIC</th>
               <th>DIVISI</th>
-              <th>PRIORITY</th>
+              <th>PRIORITAS</th>
               <th>STATUS</th>
               <th className={styles.thAction} aria-label="Detail" />
             </tr>
